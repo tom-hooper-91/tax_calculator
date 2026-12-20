@@ -1,0 +1,26 @@
+# frozen_string_literal: true
+
+require 'bigdecimal'
+
+# The vocabulary acceptance specs are written in. Methods speak the domain
+# language (see GLOSSARY.md) and delegate to a protocol driver, so the same
+# specs can run against any channel (CLI today, web tomorrow).
+module TaxEstimationDsl
+  def estimate_tax(income: '50,000')
+    @tax_estimate = protocol_driver.estimate_tax(income: income)
+  end
+
+  def confirm_tax_to_pay(expected)
+    expect(@tax_estimate.tax_to_pay).to eq(money(expected))
+  end
+
+  private
+
+  def protocol_driver
+    @protocol_driver ||= CliDriver.new
+  end
+
+  def money(amount)
+    BigDecimal(amount.delete('$,'))
+  end
+end
