@@ -9,19 +9,33 @@ module TaxCalculator
       @estimate = estimate
     end
 
+    # Sections separated by blank lines: rates used, taxable income, the tax
+    # breakdown, then the totals.
     def to_s
-      [
-        "Tax estimate (#{@estimate.jurisdiction.upcase}, #{@estimate.tax_year} tax year rates)",
-        '',
-        format(ROW, 'Bracket', 'Rate', 'Income in bracket', 'Tax'),
-        *@estimate.tax_breakdown.map { |line| breakdown_row(line) },
-        '',
-        "Tax to pay       #{Money.display(@estimate.tax_to_pay)}",
-        "Effective rate   #{percentage(@estimate.effective_rate)}"
-      ].join("\n")
+      [heading, taxable_income, breakdown, totals].map { |section| section.join("\n") }.join("\n\n")
     end
 
     private
+
+    def heading
+      ["Tax estimate (#{@estimate.jurisdiction.upcase}, #{@estimate.tax_year} tax year rates)"]
+    end
+
+    def taxable_income
+      ["Taxable income   #{Money.display(@estimate.taxable_income)}"]
+    end
+
+    def breakdown
+      header = format(ROW, 'Bracket', 'Rate', 'Income in bracket', 'Tax')
+      [header, *@estimate.tax_breakdown.map { |line| breakdown_row(line) }]
+    end
+
+    def totals
+      [
+        "Tax to pay       #{Money.display(@estimate.tax_to_pay)}",
+        "Effective rate   #{percentage(@estimate.effective_rate)}"
+      ]
+    end
 
     def breakdown_row(line)
       format(ROW, bracket_label(line.tax_bracket), "#{line.tax_bracket.rate.to_s('F')}%",

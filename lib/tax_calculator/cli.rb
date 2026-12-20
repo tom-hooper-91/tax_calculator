@@ -9,7 +9,7 @@ module TaxCalculator
     end
 
     def run(argv)
-      taxable_income = Integer(argv.fetch(0).delete('$,'))
+      taxable_income = Income.taxable_income(argv.fetch(0))
       schedule = @rates_source.schedule(jurisdiction: 'nz')
 
       @out.puts EstimateReport.new(schedule.estimate(taxable_income))
