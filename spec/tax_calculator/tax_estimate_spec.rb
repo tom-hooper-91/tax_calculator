@@ -4,15 +4,16 @@ RSpec.describe TaxCalculator::TaxEstimate do
   let(:schedule) { TaxCalculator::RatesSource.load.schedule(jurisdiction: 'nz', tax_year: '2025/26') }
 
   describe '#effective_rate' do
-    {
-      0 => '0',
-      35_000 => '14.38', # 5,033.00 / 35,000 = 14.38%
-      15_603 => '10.5', # 1,638.52 / 15,603 = 10.50093…%
-      220_000 => '29.49' # 64,877.50 / 220,000 = 29.4897…%, rounded half up
-    }.each do |taxable_income, expected|
-      it "is #{expected}% on $#{taxable_income}" do
-        expect(schedule.estimate(taxable_income).effective_rate).to eq BigDecimal(expected)
-      end
+    it 'is zero for no income' do
+      expect(schedule.estimate(0).effective_rate).to eq 0
+    end
+
+    it 'is the tax to pay as an exact percentage of taxable income' do
+      expect(schedule.estimate(35_000).effective_rate).to eq BigDecimal('14.38') # 5,033.00 / 35,000
+    end
+
+    it 'is not rounded: rounding is left to the display' do
+      expect(schedule.estimate(220_000).effective_rate).to eq BigDecimal('64877.50') * 100 / 220_000 # 29.4897…
     end
   end
 

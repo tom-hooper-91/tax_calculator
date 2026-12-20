@@ -42,9 +42,9 @@ module TaxCalculator
              Money.display(line.income_in_bracket), Money.display(line.tax))
     end
 
-    # 14.38 -> "14.38%", 0 -> "0.00%"
+    # Rounded half up to two decimal places, for display: 29.4897… -> "29.49%".
     def percentage(rate)
-      whole, fraction = rate.to_s('F').split('.')
+      whole, fraction = rate.round(2, :half_up).to_s('F').split('.')
       "#{whole}.#{fraction.ljust(2, '0')}%"
     end
 
