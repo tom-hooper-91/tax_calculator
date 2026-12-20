@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+
+require 'stringio'
+
+RSpec.describe TaxCalculator::Cli do
+  subject(:output) do
+    out = StringIO.new
+    described_class.new(out: out).run([income])
+    out.string
+  end
+
+  let(:income) { '100000' }
+
+  it 'opens with the jurisdiction and tax year whose rates were used' do
+    expect(output.lines.first).to eq "Tax estimate (NZ, 2025/26 tax year rates)\n"
+  end
+
+  it 'prints the tax to pay' do
+    expect(output).to include 'Tax to pay       $22,877.50'
+  end
+end
