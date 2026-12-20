@@ -2,18 +2,32 @@
 
 module TaxCalculator
   # Command-line entry point: bin/tax_calculator <income>
+  # Prints the tax estimate and exits 0, or prints an error and exits 1.
   class Cli
-    def initialize(out: $stdout, rates_source: RatesSource.load)
+    USAGE = 'Usage: bin/tax_calculator <income>   e.g. bin/tax_calculator 100000'
+
+    def initialize(out: $stdout, err: $stderr, rates_source: RatesSource.load)
       @out = out
+      @err = err
       @rates_source = rates_source
     end
 
     def run(argv)
-      taxable_income = Income.taxable_income(argv.fetch(0))
-      schedule = @rates_source.schedule(jurisdiction: 'nz')
+      return fail_with(USAGE) unless argv.size == 1
 
+      taxable_income = Income.taxable_income(argv.first)
+      schedule = @rates_source.schedule(jurisdiction: 'nz')
       @out.puts EstimateReport.new(schedule.estimate(taxable_income))
       0
+    rescue InvalidIncomeError => e
+      fail_with("Error: #{e.message}")
+    end
+
+    private
+
+    def fail_with(message)
+      @err.puts message
+      1
     end
   end
 end
