@@ -4,7 +4,7 @@
 #   specifications (features/*.feature, Gherkin)
 #   -> step definitions (features/step_definitions/, thin glue)
 #   -> DSL (features/support/dsl/)
-#   -> protocol driver (features/support/drivers/)
+#   -> protocol driver (features/support/drivers/), returning Results
 #   -> system under test (bin/tax_calculator, run as a separate process)
 
 require 'rspec/expectations'

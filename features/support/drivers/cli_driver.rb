@@ -2,14 +2,15 @@
 
 require 'bigdecimal'
 require 'open3'
+require_relative '../results'
 
 # Protocol driver for the command line. The only acceptance layer that knows
 # the tool is a CLI: it runs bin/tax_calculator as a separate process, exactly
-# as a user would, and parses the printed tax estimate into domain values.
+# as a user would, and parses the printed tax estimate into domain values. A
+# non-zero exit is a refusal, carrying the message printed to standard error.
 class CliDriver
   EXECUTABLE = File.expand_path('../../../bin/tax_calculator', __dir__)
 
-  TaxEstimate = Data.define(:jurisdiction, :tax_year, :taxable_income, :tax_breakdown, :effective_rate, :tax_to_pay)
   HEADER = %r{^Tax estimate \((?<jurisdiction>\w+), (?<tax_year>\d{4}/\d{2}) tax year rates\)$}
   BREAKDOWN_ROW = /^(?<tax_bracket>\$[\d,]+(?:\s–\s\$[\d,]+|\sand\sover))\s+(?<tax_rate>[\d.]+)%\s+
                    \$(?<income_in_bracket>[\d,]+\.\d{2})\s+\$(?<tax>[\d,]+\.\d{2})\s*$/x
@@ -17,7 +18,7 @@ class CliDriver
 
   def estimate_tax(income:)
     output, errors, status = Open3.capture3(EXECUTABLE, income)
-    raise "tax_calculator exited #{status.exitstatus}: #{errors.strip}" unless status.success?
+    return Results::Refusal.new(message: errors.strip) unless status.success?
 
     parse(output)
   end
@@ -26,7 +27,7 @@ class CliDriver
 
   def parse(output)
     header = output.match(HEADER) || {}
-    TaxEstimate.new(
+    Results::TaxEstimate.new(
       jurisdiction: header[:jurisdiction],
       tax_year: header[:tax_year],
       taxable_income: money_on_line(output, 'Taxable income', required: false),
