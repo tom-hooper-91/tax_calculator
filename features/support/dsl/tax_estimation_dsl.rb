@@ -15,6 +15,10 @@ module TaxEstimationDsl
     expect(plain(@tax_estimate.tax_to_pay)).to eq(plain(money(expected)))
   end
 
+  def confirm_taxable_income(expected)
+    expect(plain(@tax_estimate.taxable_income)).to eq(plain(money(expected)))
+  end
+
   def confirm_rates_used(jurisdiction:, tax_year:)
     expect([@tax_estimate.jurisdiction, @tax_estimate.tax_year]).to eq([jurisdiction, tax_year])
   end

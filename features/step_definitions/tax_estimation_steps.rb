@@ -26,3 +26,7 @@ end
 Then('the effective rate is {percentage}') do |effective_rate|
   confirm_effective_rate(effective_rate)
 end
+
+Then('the taxable income is {money}') do |taxable_income|
+  confirm_taxable_income(taxable_income)
+end
