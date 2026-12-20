@@ -2,9 +2,10 @@
 
 require 'bigdecimal'
 
-# The vocabulary acceptance specs are written in. Methods speak the domain
-# language (see GLOSSARY.md) and delegate to a protocol driver, so the same
-# specs can run against any channel (CLI today, web tomorrow).
+# The vocabulary the acceptance specifications are written in, reached through
+# the step definitions. Methods speak the domain language (see GLOSSARY.md) and
+# delegate to a protocol driver, so the same specifications can run against any
+# channel (CLI today, web tomorrow).
 module TaxEstimationDsl
   def estimate_tax(income: '50,000')
     @tax_estimate = protocol_driver.estimate_tax(income: income)

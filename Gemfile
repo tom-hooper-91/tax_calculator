@@ -7,6 +7,7 @@ ruby file: '.ruby-version'
 gem 'bigdecimal'
 
 group :development, :test do
+  gem 'cucumber', require: false
   gem 'rspec'
   gem 'rubocop', require: false
   gem 'rubocop-rspec', require: false
