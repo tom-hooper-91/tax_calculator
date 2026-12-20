@@ -7,6 +7,10 @@ Given('an income of {money}') do |income|
   @income = income
 end
 
+Given('an income of {string}') do |income|
+  @income = income
+end
+
 When('I estimate the tax') do
   estimate_tax(income: @income)
 end
@@ -29,4 +33,8 @@ end
 
 Then('the taxable income is {money}') do |taxable_income|
   confirm_taxable_income(taxable_income)
+end
+
+Then('the estimate is refused because the income is not valid') do
+  confirm_refused_as_invalid_income
 end
