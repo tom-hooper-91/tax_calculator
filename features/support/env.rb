@@ -25,3 +25,9 @@ ParameterType(
   regexp: %r{\d{4}/\d{2}},
   transformer: ->(tax_year) { tax_year }
 )
+
+ParameterType(
+  name: 'percentage',
+  regexp: /[\d.]+%/,
+  transformer: ->(percentage) { percentage }
+)

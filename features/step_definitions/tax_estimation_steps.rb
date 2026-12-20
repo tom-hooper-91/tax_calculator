@@ -18,3 +18,11 @@ end
 Then('the estimate uses {word} rates for the {tax_year} tax year') do |jurisdiction, tax_year|
   confirm_rates_used(jurisdiction: jurisdiction, tax_year: tax_year)
 end
+
+Then('the tax breakdown is:') do |table|
+  confirm_tax_breakdown(table.hashes)
+end
+
+Then('the effective rate is {percentage}') do |effective_rate|
+  confirm_effective_rate(effective_rate)
+end
