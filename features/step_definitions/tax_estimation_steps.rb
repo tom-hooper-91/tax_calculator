@@ -4,15 +4,15 @@
 # call, with no logic of its own.
 
 Given('an income of {money}') do |income|
-  @income = income
+  income_of(income)
 end
 
 Given('an income of {string}') do |income|
-  @income = income
+  income_of(income)
 end
 
 When('I estimate the tax') do
-  estimate_tax(income: @income)
+  estimate_tax
 end
 
 Then('the tax to pay is {money}') do |tax_to_pay|

@@ -14,6 +14,15 @@ require_relative 'drivers/cli_driver'
 World(RSpec::Matchers)
 World(TaxEstimationDsl)
 
+# The channel the specifications run against: DRIVER=cli (the default) runs
+# them against the command line. A web driver would be added here, and every
+# specification and the DSL would run against it unchanged.
+PROTOCOL_DRIVERS = { 'cli' => CliDriver }.freeze
+
+Before do
+  self.protocol_driver = PROTOCOL_DRIVERS.fetch(ENV.fetch('DRIVER', 'cli')).new
+end
+
 ParameterType(
   name: 'money',
   regexp: /\$[\d,]+(?:\.\d{2})?/,
