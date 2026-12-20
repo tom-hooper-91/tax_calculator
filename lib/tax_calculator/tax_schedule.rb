@@ -2,13 +2,7 @@
 
 module TaxCalculator
   # The tax brackets and rounding rule one jurisdiction applies in one tax year.
-  class TaxSchedule < Data.define(:jurisdiction, :tax_year, :brackets, :rounding)
-    # How each rounding rule takes an exact amount to whole cents. The single
-    # source of truth: config is checked against these names.
-    ROUNDING_RULES = {
-      'truncate' => ->(amount) { amount.truncate(2) } # ADR 0003
-    }.freeze
-
+  TaxSchedule = Data.define(:jurisdiction, :tax_year, :brackets, :rounding) do
     # Estimate for a whole-dollar taxable income. Each bracket's tax is kept
     # exact and the total is rounded once, by the jurisdiction's rule. Breakdown
     # lines are rounded by the same rule.
@@ -37,7 +31,7 @@ module TaxCalculator
     end
 
     def round_to_cents(amount)
-      ROUNDING_RULES.fetch(rounding).call(amount)
+      Rounding.to_cents(amount, rounding)
     end
   end
 end

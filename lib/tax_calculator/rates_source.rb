@@ -37,7 +37,7 @@ module TaxCalculator
 
     def rounding(settings)
       rule = settings['rounding']
-      raise InvalidRatesError, "Unknown rounding rule: #{rule.inspect}" unless TaxSchedule::ROUNDING_RULES.key?(rule)
+      raise InvalidRatesError, "Unknown rounding rule: #{rule.inspect}" unless Rounding.rule?(rule)
 
       rule
     end
