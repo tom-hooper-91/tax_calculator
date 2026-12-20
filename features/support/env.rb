@@ -19,3 +19,9 @@ ParameterType(
   regexp: /\$[\d,]+(?:\.\d{2})?/,
   transformer: ->(amount) { amount }
 )
+
+ParameterType(
+  name: 'tax_year',
+  regexp: %r{\d{4}/\d{2}},
+  transformer: ->(tax_year) { tax_year }
+)

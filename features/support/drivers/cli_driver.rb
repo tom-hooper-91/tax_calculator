@@ -9,13 +9,19 @@ require 'open3'
 class CliDriver
   EXECUTABLE = File.expand_path('../../../bin/tax_calculator', __dir__)
 
-  TaxEstimate = Data.define(:tax_to_pay)
+  TaxEstimate = Data.define(:jurisdiction, :tax_year, :tax_to_pay)
+  HEADER = %r{^Tax estimate \((?<jurisdiction>\w+), (?<tax_year>\d{4}/\d{2}) tax year rates\)$}
 
   def estimate_tax(income:)
     output, errors, status = Open3.capture3(EXECUTABLE, income)
     raise "tax_calculator exited #{status.exitstatus}: #{errors.strip}" unless status.success?
 
-    TaxEstimate.new(tax_to_pay: money_on_line(output, 'Tax to pay'))
+    header = output.match(HEADER) || {}
+    TaxEstimate.new(
+      jurisdiction: header[:jurisdiction],
+      tax_year: header[:tax_year],
+      tax_to_pay: money_on_line(output, 'Tax to pay')
+    )
   end
 
   private
