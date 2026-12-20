@@ -1,0 +1,5 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+warn 'tax_calculator: not implemented yet'
+exit 1
