@@ -1,0 +1,17 @@
+# Income tax rates by jurisdiction, then tax year. See ADR 0004.
+#
+# Each bracket applies its rate to the income above the previous bracket's
+# upper limit, up to and including its own. The last bracket has no upper
+# limit. Rates are percentages, written as strings so they load exactly.
+
+nz:
+  currency: NZD
+  rounding: truncate # ADR 0003
+  tax_years:
+    # Source: https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/tax-rates-for-individuals
+    2025/26:
+      - { upper_limit: 15600, rate: "10.5" }
+      - { upper_limit: 53500, rate: "17.5" }
+      - { upper_limit: 78100, rate: "30" }
+      - { upper_limit: 180000, rate: "33" }
+      - { upper_limit: null, rate: "39" }
