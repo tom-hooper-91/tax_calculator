@@ -2,6 +2,19 @@
 
 _Work in progress._
 
+## Setup
+
+Requires Ruby (version in [`.ruby-version`](.ruby-version)) and Bundler.
+
+```bash
+bundle install
+bundle exec rspec       # run the tests
+bundle exec rubocop     # lint
+bin/tax_calculator 100000
+```
+
+CI runs RuboCop and RSpec on every pull request. Acceptance PRs are red on purpose: each one adds a spec before the code that satisfies it.
+
 ## Approach
 
 1. **Requirements first, written down.** Before any code, the requirements were tested in a structured interview ("grill with docs"). The domain language is in [`GLOSSARY.md`](GLOSSARY.md), and decisions with real trade-offs are in [`docs/adr/`](docs/adr/).
@@ -62,4 +75,10 @@ AI agent tooling lives only under `.claude/`, kept apart from the application co
 | `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.1 | MIT | Referenced, as above | Inner red / green / refactor loop |
 | `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.1 | MIT | Referenced, as above | Writing the `atdd` skill |
 
-When you open the repo in Claude Code, it offers to install the referenced plugin.
+| Plugin | Source | Licence | How it's included | Used for |
+|---|---|---|---|---|
+| `ruby-lsp` | Anthropic's official plugin marketplace, wrapping [Shopify's Ruby LSP](https://github.com/Shopify/ruby-lsp) | Apache 2.0 (plugin) | Referenced: enabled in `.claude/settings.json`, with the `ruby-lsp` gem in the Gemfile | Live diagnostics and RuboCop warnings while the agent edits |
+
+When you open the repo in Claude Code, it offers to install the referenced plugins.
+
+Ruby best practice is enforced by RuboCop (with `rubocop-rspec`) rather than by a skill. A linter applies the community style guide deterministically, and no Ruby style skill from a source we trusted was available.
