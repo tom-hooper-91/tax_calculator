@@ -39,9 +39,9 @@ The full log is in [`docs/ai-log.md`](docs/ai-log.md).
 Each behaviour goes through two pull requests:
 
 1. **Acceptance PR** (`test(acceptance): …`): the executable specification and any DSL or driver changes it needs, shown failing for the right reason. A human reviews and merges it before any implementation starts.
-2. **Feature PR** (`feat: …`): the change to the system that turns the spec green, with unit tests for the detail.
+2. **Feature PR** (`feat: …`): the change to the system that turns the spec green, with unit tests for the detail. The agent merges it once CI is green.
 
-The two never mix, so every change to the contract is reviewed on its own. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+The two never mix, so every change to the contract is reviewed on its own. Every change reaches `main` through a PR; only acceptance PRs wait for a human, and the agent merges the rest (`feat`, `chore`, `docs`) once CI passes. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 
 ### Acceptance specifications, in build order
 
