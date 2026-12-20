@@ -24,6 +24,10 @@ RSpec.describe TaxCalculator::EstimateReport do
     expect(report_for(35_000)).to include('Effective rate   14.38%')
   end
 
+  it 'rounds the effective rate half up for display' do
+    expect(report_for(220_000)).to include('Effective rate   29.49%') # exact: 29.4897…%
+  end
+
   it 'shows a zero effective rate for no income' do
     expect(report_for(0)).to include('Effective rate   0.00%')
   end

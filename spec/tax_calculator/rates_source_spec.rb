@@ -50,6 +50,18 @@ RSpec.describe TaxCalculator::RatesSource do
       end
     end
 
+    it 'rejects a bracket without a rate' do
+      source = source_with([{ 'upper_limit' => nil }])
+
+      expect { source.schedule(jurisdiction: 'nz') }.to raise_error(TaxCalculator::InvalidRatesError, /rate/)
+    end
+
+    it 'rejects a jurisdiction without tax years' do
+      source = described_class.new('nz' => { 'rounding' => 'truncate' })
+
+      expect { source.schedule(jurisdiction: 'nz') }.to raise_error(TaxCalculator::InvalidRatesError, /tax years/)
+    end
+
     it 'rejects an unknown rounding rule' do
       source = source_with([bracket(nil, '10')], rounding: 'bankers')
 

@@ -5,12 +5,13 @@ require 'bigdecimal'
 module TaxCalculator
   # The answer for one income: the tax to pay, its tax breakdown, and the
   # effective rate (see GLOSSARY.md).
-  TaxEstimate = Data.define(:jurisdiction, :tax_year, :taxable_income, :tax_breakdown, :tax_to_pay) do
-    # Tax to pay as a percentage of the whole income, rounded for display only.
+  class TaxEstimate < Data.define(:jurisdiction, :tax_year, :taxable_income, :tax_breakdown, :tax_to_pay)
+    # Tax to pay as a percentage of taxable income, exact. Rounding it is a
+    # presentation choice, left to whoever displays it.
     def effective_rate
       return BigDecimal('0') if taxable_income.zero?
 
-      (tax_to_pay * 100 / taxable_income).round(2, :half_up)
+      tax_to_pay * 100 / taxable_income
     end
   end
 

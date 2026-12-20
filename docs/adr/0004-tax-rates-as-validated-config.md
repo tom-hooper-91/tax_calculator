@@ -1,6 +1,6 @@
 # Tax rates as validated config, keyed by jurisdiction and tax year
 
-Tax brackets and rates live in `config/tax_rates.yml`, keyed by jurisdiction and then by tax year. Each jurisdiction also carries its currency and rounding rule. Only NZ, 2025/26 onwards, is populated. The file is validated on load (brackets ascending and contiguous, only the last one open-ended, rates between 0 and 100%), so a typo fails loudly rather than producing a wrong tax figure. The calculator reads rates through a small rates source, never the file directly, so the storage can change later (database, admin UI, an official API) without touching the calculation. Every tax estimate states the jurisdiction and tax year whose rates it used.
+Tax brackets and rates live in `config/tax_rates.yml`, keyed by jurisdiction and then by tax year. Each jurisdiction also carries its rounding rule; a currency is added when a second jurisdiction needs one. Only NZ, 2025/26 onwards, is populated. The file is validated on load (brackets ascending and contiguous, only the last one open-ended, rates between 0 and 100%), so a typo fails loudly rather than producing a wrong tax figure. The calculator reads rates through a small rates source, never the file directly, so the storage can change later (database, admin UI, an official API) without touching the calculation. Every tax estimate states the jurisdiction and tax year whose rates it used.
 
 ## Why keyed by tax year, not by date
 

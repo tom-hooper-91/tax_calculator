@@ -10,7 +10,6 @@ module TaxCalculator
   # so a typo in the rates fails loudly instead of producing wrong tax.
   class RatesSource
     DEFAULT_PATH = File.expand_path('../../config/tax_rates.yml', __dir__)
-    ROUNDING_RULES = %w[truncate].freeze
 
     def self.load(path = DEFAULT_PATH)
       new(YAML.safe_load_file(path))
@@ -20,21 +19,25 @@ module TaxCalculator
       @config = config
     end
 
+    # The schedule for a tax year, or the latest one the config holds.
     def schedule(jurisdiction:, tax_year: nil)
-      settings = @config.fetch(jurisdiction) { raise InvalidRatesError, "No rates for jurisdiction #{jurisdiction}" }
-      tax_year ||= settings.fetch('tax_years').keys.max
-      rows = settings.fetch('tax_years').fetch(tax_year) do
-        raise InvalidRatesError, "No #{jurisdiction} rates for tax year #{tax_year}"
-      end
+      settings = required(@config, jurisdiction, "No rates for jurisdiction #{jurisdiction}")
+      tax_years = required(settings, 'tax_years', "No tax years for #{jurisdiction}")
+      tax_year ||= tax_years.keys.max
+      rows = required(tax_years, tax_year, "No #{jurisdiction} rates for tax year #{tax_year}")
 
       TaxSchedule.new(jurisdiction:, tax_year:, brackets: build_brackets(rows), rounding: rounding(settings))
     end
 
     private
 
+    def required(settings, key, message)
+      settings.fetch(key) { raise InvalidRatesError, message }
+    end
+
     def rounding(settings)
       rule = settings['rounding']
-      raise InvalidRatesError, "Unknown rounding rule: #{rule.inspect}" unless ROUNDING_RULES.include?(rule)
+      raise InvalidRatesError, "Unknown rounding rule: #{rule.inspect}" unless TaxSchedule::ROUNDING_RULES.key?(rule)
 
       rule
     end
@@ -52,7 +55,7 @@ module TaxCalculator
 
     def build_bracket(row, lower_limit, last:)
       upper_limit = row['upper_limit']
-      rate = BigDecimal(row.fetch('rate').to_s)
+      rate = BigDecimal(required(row, 'rate', 'Every bracket needs a rate').to_s)
       validate_upper_limit(upper_limit, lower_limit, last:)
       raise InvalidRatesError, "Rate must be between 0 and 100, got #{rate.to_s('F')}" unless rate.between?(0, 100)
 
