@@ -15,6 +15,10 @@ RSpec.describe TaxCalculator::Cli do
     expect(output.lines.first).to eq "Tax estimate (NZ, 2025/26 tax year rates)\n"
   end
 
+  it 'prints the effective rate' do
+    expect(output).to include 'Effective rate   22.88%'
+  end
+
   it 'prints the tax to pay' do
     expect(output).to include 'Tax to pay       $22,877.50'
   end

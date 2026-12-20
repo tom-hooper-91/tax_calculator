@@ -12,9 +12,7 @@ module TaxCalculator
       taxable_income = Integer(argv.fetch(0).delete('$,'))
       schedule = @rates_source.schedule(jurisdiction: 'nz')
 
-      @out.puts "Tax estimate (#{schedule.jurisdiction.upcase}, #{schedule.tax_year} tax year rates)"
-      @out.puts
-      @out.puts "Tax to pay       #{Money.display(schedule.tax_to_pay(taxable_income))}"
+      @out.puts EstimateReport.new(schedule.estimate(taxable_income))
       0
     end
   end
