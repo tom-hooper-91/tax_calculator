@@ -66,6 +66,7 @@ bin/tax_calculator          CLI entry point
 lib/tax_calculator/
   income.rb                 parses and validates the typed income, drops cents
   rates_source.rb           loads and checks config/tax_rates.yml
+  rounding.rb               rounding rules by name (NZ: truncate to whole cents)
   tax_schedule.rb           one jurisdiction's brackets for one tax year; builds the estimate
   tax_bracket.rb            income within a bracket and the tax on it
   tax_estimate.rb           the estimate: breakdown, tax to pay, effective rate
@@ -78,6 +79,8 @@ features/                   acceptance tests in Dave Farley's four layers:
   step_definitions/              glue: one DSL call per step
   support/dsl/                2. DSL: domain vocabulary, no knowledge of the CLI
   support/drivers/            3. protocol driver: runs bin/tax_calculator as a process
+  support/results.rb             what any driver returns: an estimate or a refusal
+  support/env.rb                 chooses the driver (DRIVER=cli by default)
                               4. the system under test, run exactly as shipped
 ```
 
