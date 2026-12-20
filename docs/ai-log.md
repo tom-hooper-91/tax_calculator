@@ -1,0 +1,15 @@
+# AI usage log
+
+> **DRAFT.** Written by Claude as the work happened. Tom reviews and edits each entry so it matches his own account.
+
+Each entry is a point where the direction changed: who changed it, why, and how the result was checked.
+
+1. **Approach: ATDD instead of plain TDD.** Claude proposed unit-level TDD. Tom redirected to acceptance-test-driven development using Dave Farley's four-layer model, with specs in domain language, separate from how the tool is used.
+2. **Skill: written, not installed.** Claude surveyed public ATDD skills. Farley's own skill is only available with his paid course, and the community ones were either Uncle Bob-inspired or from registries of unclear origin. Tom chose to have Claude write a Farley-style skill instead.
+3. **Skill location: personal, then shared.** Tom moved the skill from the project to his user-level skills so it can be reused, then decided the skills used should also be shared in the repo, clearly separated from the app code: a snapshot of `atdd`, and Matt Pocock's skills referenced as a plugin rather than copied.
+4. **Rounding: research reversed the recommendation.** Claude recommended rounding half up. Tom questioned it (did "banker's rounding" apply?) and asked for research. A subagent searched primary IRD and legislation sources: no source uses banker's rounding, and IRD truncates wherever it states a rule. The recommendation changed to truncation (ADR 0003).
+5. **Verification: quotes checked against the source.** Tom didn't accept the research agent's quotes on trust. Claude extracted the IRD payroll specification PDF's text and confirmed every quote word for word (§4.2, p.23).
+6. **Correction: unverified figure withdrawn.** Claude quoted a 2024/25 threshold ($14,001) from memory as a transitional rate. On checking, it was the threshold from before July 2024 and the averaged figures couldn't be confirmed, so the claim was withdrawn and no unverified figures were recorded.
+7. **Scope: "more accurate" dropped.** Claude proposed a README assumption defining "more accurate than the current calculator". Tom judged it a description of the problem, not something to compare against, and removed it.
+8. **Rates: hard-coded, then config, then jurisdictions.** Claude proposed a hard-coded table for the current tax year. Tom asked for rates that can be extended (static config or a live source of truth). Claude investigated: there is no public IRD rates API. Tom then raised other countries (UK, Australia), which led to config keyed by jurisdiction and tax year, with the UK allowance taper recorded as a known limit (ADR 0004).
+9. **Process: a human review gate on the acceptance tests.** Claude's plan put an inner TDD loop inside every acceptance cycle, with the spec and the code it drives committed together. Tom dropped the mandatory inner loop and added a rule to the `atdd` skill: any change to the acceptance layers needs human review before work continues, and is committed and reviewed in its own pull request, separate from changes to the system under test. The person stays in control of the contract, and the AI implements against it.
