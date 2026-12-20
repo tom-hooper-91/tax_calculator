@@ -3,15 +3,3 @@ plugins:
 
 AllCops:
   NewCops: enable
-
-# Acceptance specs describe behaviours in domain language, not classes,
-# and assert through DSL "confirm_" methods.
-RSpec/DescribeClass:
-  Exclude:
-    - spec/acceptance/**/*
-
-RSpec/NoExpectationExample:
-  AllowedPatterns:
-    - ^expect_
-    - ^assert_
-    - ^confirm_

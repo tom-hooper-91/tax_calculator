@@ -8,12 +8,13 @@ Requires Ruby (version in [`.ruby-version`](.ruby-version)) and Bundler.
 
 ```bash
 bundle install
-bundle exec rspec       # run the tests
+bundle exec cucumber    # acceptance specifications (Gherkin)
+bundle exec rspec       # unit tests
 bundle exec rubocop     # lint
 bin/tax_calculator 100000
 ```
 
-CI runs RuboCop and RSpec on every pull request. Acceptance PRs are red on purpose: each one adds a spec before the code that satisfies it.
+CI runs RuboCop, the unit tests and the acceptance specifications as separate checks on every pull request. On acceptance PRs the `acceptance` check is red on purpose: each one adds a specification before the code that satisfies it.
 
 ## Approach
 
