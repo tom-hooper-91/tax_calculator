@@ -23,7 +23,9 @@ Each layer talks only to the one directly below it. Give each layer its own fold
 1. Write the executable spec for one behaviour. Extend the DSL and driver only as far as that spec needs.
 2. Run it and watch it go **red for the right reason**: the behaviour is missing, not a typo, load error or broken driver.
 3. **Review gate.** Commit the acceptance change (spec, DSL, driver) on its own branch (e.g. `test(acceptance): …`) and open a pull request containing only that change, with the red output in its description. Stop. Proceed only once the human has approved and merged it.
-4. On a new branch, change the system under test until the spec is **green**. Use unit-level TDD (the `tdd` skill) where the logic warrants it. Commit (e.g. `feat: …`) and open a separate pull request.
+4. On a new branch, change the system under test until the spec is **green**. Use unit-level TDD (the `tdd` skill) where the logic warrants it. Commit (e.g. `feat: …`), open a separate pull request, and merge it yourself once CI is green.
+
+Every change reaches the main branch through a pull request. Only acceptance pull requests wait for the human; the agent merges the rest (`feat`, `fix`, `chore`, `docs`) once CI is green.
 
 **Acceptance and system changes never share a commit or a pull request.** Each one touches either the acceptance layers or the system under test, so every change to the contract is visible and reviewed in isolation. Refactoring the acceptance layers is itself an acceptance change: it passes the review gate like any other.
 
