@@ -116,8 +116,6 @@ An AI coding agent (Claude Code) was used throughout: for the requirements inter
 - **Verifying the tests themselves:** each new protocol driver change was run against a throwaway fake CLI before the real one existed. This caught a regex bug that would have kept a specification red forever. A deliberate wrong rate (31% instead of 30%) was confirmed to fail both the unit and acceptance suites.
 - **Corrections:** The agent stated an unverified historical tax figure, which was caught and withdrawn. Scope I judged unnecessary was cut.
 
-The full log is in [`docs/ai-log.md`](docs/ai-log.md).
-
 ## Next steps
 
 - **An application layer, before a second channel.** `Cli` currently orchestrates: it picks the jurisdiction, loads the schedule and runs the estimate. A use case named after the user's goal, `EstimateTax`, would take that over and leave `Cli` as a thin adapter. Each user behaviour would then have one acceptance spec and one use case, and parsing typed text would move to each adapter. Not built yet, because with one channel it would be indirection with a single caller.
