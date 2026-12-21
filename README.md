@@ -63,6 +63,10 @@ CI runs `lint`, `test` (unit) and `acceptance` as separate checks on every pull 
 
 ## Code layout
 
+![One run: Cli parses the income, loads the rates, sums each bracket's exact tax, rounds once, and prints the report](docs/architecture.svg)
+
+The domain (`tax_schedule`, `tax_bracket`, `rounding`, `tax_estimate`) knows nothing about NZ. `Cli` is the only place that names a jurisdiction.
+
 ```
 bin/tax_calculator          CLI entry point
 lib/tax_calculator/
