@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" role="img" aria-label="Request flow: bin/tax_calculator hands the typed income to Cli, which uses Income to parse it, RatesSource to load a TaxSchedule from tax_rates.yml, the TaxSchedule to sum five TaxBrackets and round once with Rounding, and EstimateReport to print the result.">
+  <style>
+    .s { fill: none; stroke: #0b0b10; stroke-width: 1.6 }
+    .k { stroke: #00a862; stroke-width: 3 }
+    .d { stroke-dasharray: 5 4 }
+    .t { fill: #0b0b10; font: 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; text-anchor: middle }
+    .b { font-weight: 600 }
+    .m { fill: #4a4f57 }
+    .l { fill: #4a4f57; font-size: 12px }
+    .h { fill: #0b0b10 }
+    @media (prefers-color-scheme: dark) {
+      .s { stroke: #e6edf3 } .k { stroke: #2fd08a }
+      .t, .h { fill: #e6edf3 } .m, .l { fill: #9da7b3 }
+    }
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="h" d="M0,0L10,5L0,10z"/></marker></defs>
+  <g class="s">
+    <rect x="10" y="120" width="150" height="56" rx="8"/>
+    <rect class="s k" x="220" y="120" width="110" height="56" rx="8"/>
+    <rect x="420" y="14" width="170" height="52" rx="8"/>
+    <rect x="420" y="90" width="170" height="52" rx="8"/>
+    <rect class="s k" x="420" y="166" width="170" height="52" rx="8"/>
+    <rect x="420" y="242" width="170" height="52" rx="8"/>
+    <rect x="690" y="166" width="140" height="52" rx="8"/>
+    <rect class="s d" x="690" y="90" width="140" height="52" rx="8"/>
+    <rect x="860" y="166" width="130" height="52" rx="8"/>
+    <line x1="160" y1="148" x2="216" y2="148" marker-end="url(#ar)"/>
+    <path d="M330 140 C370 140 370 40 416 40" marker-end="url(#ar)"/>
+    <path d="M330 146 C375 146 375 116 416 116" marker-end="url(#ar)"/>
+    <path d="M330 152 C375 152 375 192 416 192" marker-end="url(#ar)"/>
+    <path d="M330 158 C370 158 370 268 416 268" marker-end="url(#ar)"/>
+    <line x1="590" y1="192" x2="686" y2="192" marker-end="url(#ar)"/>
+    <line x1="590" y1="116" x2="686" y2="116" marker-end="url(#ar)"/>
+    <line x1="830" y1="192" x2="856" y2="192" marker-end="url(#ar)"/>
+    <path d="M505 142 L505 162" marker-end="url(#ar)"/>
+  </g>
+  <g class="t">
+    <text class="t b" x="85" y="144">bin/tax_calculator</text><text class="t m" x="85" y="162">'$100,000'</text>
+    <text class="t b" x="275" y="153" style="font-size:15px">Cli</text>
+    <text class="t b" x="505" y="37">Income</text><text class="t m" x="505" y="54">"100,000.99" → 100000</text>
+    <text class="t b" x="505" y="113">RatesSource</text><text class="t m" x="505" y="130">YAML → TaxSchedule</text>
+    <text class="t b" x="505" y="189">TaxSchedule</text><text class="t m" x="505" y="206">estimate(100000)</text>
+    <text class="t b" x="505" y="265">EstimateReport</text><text class="t m" x="505" y="282">text + Money</text>
+    <text class="t b" x="760" y="189">TaxBracket × 5</text><text class="t m" x="760" y="206">exact tax each</text>
+    <text class="t b" x="760" y="113">tax_rates.yml</text><text class="t m" x="760" y="130">validated on load</text>
+    <text class="t b" x="925" y="189">Rounding</text><text class="t m" x="925" y="206">truncate to cents</text>
+    <text class="t l" x="275" y="200">picks "nz"</text>
+    <text class="t l" x="640" y="182">sums</text>
+    <text class="t l" x="640" y="106">reads</text>
+    <text class="t l" x="378" y="30">parse</text>
+    <text class="t l" x="370" y="292">print</text>
+  </g>
+</svg>
