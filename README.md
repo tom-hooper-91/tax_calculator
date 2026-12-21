@@ -107,14 +107,14 @@ Acceptance and system changes never share a commit or a PR, so every change to t
 
 ### How AI was used
 
-AI (Claude Code) was used throughout: for the requirements interview, research, drafting documents, and writing code. Key points where the direction changed or the output was checked:
+An AI coding agent (Claude Code) was used throughout: for the requirements interview, research, drafting documents, and writing code. Key points where the direction changed or the output was checked:
 
-- **Methodology:** Claude proposed plain TDD. I chose ATDD with Farley's four layers, and had Claude write a skill for it rather than install an unvetted community one. I added a human review gate: every acceptance change gets its own PR, which I merge before any implementation.
-- **Rounding:** Claude recommended rounding half up. I questioned it, and research into IRD sources reversed the decision to truncation. I then had every quoted source checked against the original PDF.
-- **Extensibility:** Claude proposed a hard-coded rate table. I pushed for configurable rates and support for other jurisdictions, which shaped the config design (ADR 0004).
+- **Methodology:** The agent proposed plain TDD. I chose ATDD with Farley's four layers, and had the agent write a skill for it rather than install an unvetted community one. I added a human review gate: every acceptance change gets its own PR, which I merge before any implementation.
+- **Rounding:** The agent recommended rounding half up. I questioned it, and research into IRD sources reversed the decision to truncation. I then had every quoted source checked against the original PDF.
+- **Extensibility:** The agent proposed a hard-coded rate table. I pushed for configurable rates and support for other jurisdictions, which shaped the config design (ADR 0004).
 - **Readable specifications:** on review of the first acceptance PR, I asked for Gherkin so the specs read as given / when / then.
 - **Verifying the tests themselves:** each new protocol driver change was run against a throwaway fake CLI before the real one existed. This caught a regex bug that would have kept a specification red forever. A deliberate wrong rate (31% instead of 30%) was confirmed to fail both the unit and acceptance suites.
-- **Corrections:** Claude stated an unverified historical tax figure, which was caught and withdrawn. Scope I judged unnecessary was cut.
+- **Corrections:** The agent stated an unverified historical tax figure, which was caught and withdrawn. Scope I judged unnecessary was cut.
 
 The full log is in [`docs/ai-log.md`](docs/ai-log.md).
 
