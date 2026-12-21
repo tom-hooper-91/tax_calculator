@@ -4,7 +4,7 @@ A command-line tool that estimates NZ income tax for an individual, using IRD's 
 
 ## Setup
 
-Requires Ruby (version in [`.ruby-version`](.ruby-version)) and Bundler.
+Requires Ruby 3.4 (exact version in [`.ruby-version`](.ruby-version), which `mise install` or `rbenv install` will read) and Bundler.
 
 ```bash
 bundle install
@@ -12,7 +12,9 @@ bundle install
 
 ## Usage
 
-Pass any income. `100000`, `100,000`, `$100,000` and `$100,000.50` all work.
+Pass any income: `100000`, `100,000`, `'$100,000'` and `'$100,000.50'` all work.
+
+Put amounts with a `$` in **single quotes**. Otherwise the shell treats `$1` as a variable and `$100,000` arrives as `00,000`.
 
 ```
 $ bin/tax_calculator 100000
@@ -84,8 +86,6 @@ features/                   acceptance tests in Dave Farley's four layers:
                               4. the system under test, run exactly as shipped
 ```
 
-A web UI would need only a new protocol driver. Every specification and the DSL would run against it unchanged.
-
 ## Approach
 
 1. **Requirements first, written down.** Before any code, the requirements were tested in a structured interview ("grill with docs"). The domain language is in [`GLOSSARY.md`](GLOSSARY.md), and decisions with real trade-offs are in [`docs/adr/`](docs/adr/).
@@ -116,8 +116,8 @@ The full log is in [`docs/ai-log.md`](docs/ai-log.md).
 
 ## Next steps
 
-- **Web UI for leads and support teams:** add a web protocol driver, and every acceptance spec runs against it unchanged.
-- **`--json` output**, for a future UI and more robust drivers.
+- **An application layer, before a second channel.** `Cli` currently orchestrates: it picks the jurisdiction, loads the schedule and runs the estimate. A use case named after the user's goal, `EstimateTax`, would take that over and leave `Cli` as a thin adapter. Each user behaviour would then have one acceptance spec and one use case, and parsing typed text would move to each adapter. Not built yet, because with one channel it would be indirection with a single caller.
+- **Web UI for leads and support teams**, with `--json` output alongside: add a web protocol driver, and every acceptance spec runs against it unchanged.
 - **Tax year selection**, e.g. to recheck 2024/25 on its averaged annual rates.
 - **More jurisdictions:** Australia's core income tax needs only data; the UK personal allowance taper and Australia's Medicare levy need jurisdiction-specific calculation logic (ADR 0004).
 - **Confirm IRD's rounding rule** for annual assessments (ADR 0003).
@@ -125,19 +125,4 @@ The full log is in [`docs/ai-log.md`](docs/ai-log.md).
 
 ## Agent tooling
 
-AI agent tooling lives only under `.claude/`, kept apart from the application code.
-
-| Skill | Source | Licence | How it's included | Used for |
-|---|---|---|---|---|
-| `atdd` | Author's personal skill, Farley's four-layer ATDD | — | Snapshot in `.claude/skills/atdd/` (the canonical copy lives in the author's `~/.claude/skills/`) | The acceptance-test-driven loop and PR review gate |
-| `grill-with-docs` (`grilling` + `domain-modeling`) | [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.1 | MIT | Referenced: `mattpocock-skills` plugin enabled in `.claude/settings.json` | Requirements interview, writing `GLOSSARY.md` and `docs/adr/` |
-| `research` | [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.1 | MIT | Referenced, as above | Primary-source research into IRD's rounding rules |
-| `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.1 | MIT | Referenced, as above | Writing the `atdd` skill |
-
-| Plugin | Source | Licence | How it's included | Used for |
-|---|---|---|---|---|
-| `ruby-lsp` | Anthropic's official plugin marketplace, wrapping [Shopify's Ruby LSP](https://github.com/Shopify/ruby-lsp) | Apache 2.0 (plugin) | Referenced: enabled in `.claude/settings.json`, with the `ruby-lsp` gem in the Gemfile | Live diagnostics and RuboCop warnings for the agent while editing |
-
-When you open the repo in Claude Code, it offers to install the referenced plugins.
-
-Ruby best practice is enforced by RuboCop (with `rubocop-rspec`) rather than by a skill. A linter applies the community style guide deterministically, and no Ruby style skill from a source we trusted was available.
+AI agent tooling lives only under `.claude/`, kept apart from the application code. The `atdd` skill is the author's own. The other skills and the `ruby-lsp` plugin are referenced plugins, which Claude Code offers to install. Sources and licences are in [`.claude/README.md`](.claude/README.md).
