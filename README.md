@@ -116,6 +116,7 @@ The full log is in [`docs/ai-log.md`](docs/ai-log.md).
 
 ## Next steps
 
+- **An application layer, before a second channel.** `Cli#run` currently orchestrates: it picks the jurisdiction, loads the schedule and runs the estimate, as well as handling arguments and output. A use case named after the user's goal, `EstimateTax#call(income:, jurisdiction:, tax_year:)`, would take that over and leave `Cli` as a thin adapter (argv in; report and exit code out). A web or API adapter would then reuse it, and each user behaviour would have one acceptance spec and one use case. Parsing typed text like `$100,000.50` would move to each adapter, with the use case applying the whole-dollar rule (ADR 0003). Not built yet: with one channel it would be indirection with a single caller.
 - **Web UI for leads and support teams:** add a web protocol driver, and every acceptance spec runs against it unchanged.
 - **`--json` output**, for a future UI and more robust drivers.
 - **Tax year selection**, e.g. to recheck 2024/25 on its averaged annual rates.
